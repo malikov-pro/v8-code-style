@@ -91,7 +91,7 @@ public class DataCompositionNameVariantDefaultCheck
             String name = settingsVariant.getName();
             Presentation presentation = settingsVariant.getPresentation();
             EMap<String, String> presentationValue = presentation.getLocalValue().getContent();
-            if (parameters.getString(VARIANT_NAME).toLowerCase().contains(name.toLowerCase()))
+            if (matches(name, parameters.getString(VARIANT_NAME)))
             {
                 if (presentationValue.isEmpty())
                 {
@@ -99,7 +99,7 @@ public class DataCompositionNameVariantDefaultCheck
                     continue;
                 }
                 String presentationName = presentationValue.get(0).getValue();
-                if (parameters.getString(VARIANT_NAME).toLowerCase().contains(presentationName.toLowerCase()))
+                if (matches(presentationName, parameters.getString(VARIANT_NAME)))
                 {
                     resultAcceptor.addIssue(Messages.DataCompositionNameVariantDefault_Issue);
                 }
@@ -113,12 +113,29 @@ public class DataCompositionNameVariantDefaultCheck
                 else
                 {
                     String presentationName = presentationValue.get(0).getValue();
-                    if (parameters.getString(VARIANT_NAME).toLowerCase().contains(presentationName.toLowerCase()))
+                    if (matches(presentationName, parameters.getString(VARIANT_NAME)))
                     {
                         resultAcceptor.addIssue(Messages.DataCompositionNameVariantDefault_Issue);
                     }
                 }
             }
         }
+    }
+
+    private static boolean matches(String value, String parameter)
+    {
+        if (value == null || parameter == null)
+        {
+            return false;
+        }
+        String normalized = value.trim();
+        for (String token : parameter.split(DELIMITER))
+        {
+            if (token.trim().equalsIgnoreCase(normalized))
+            {
+                return true;
+            }
+        }
+        return false;
     }
 }

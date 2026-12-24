@@ -51,6 +51,10 @@ public class DataCompositionNameVariantDefaultCheckTest
         assertNotNull(marker);
     }
     @Test
+    /**
+     * Variant name must match a whole token of the parameter list: «о» is not
+     * a default name even though it is a substring of «Основной».
+     */
     public void testNameVariantNonDefault() throws Exception
     {
         IDtProject project = openProjectAndWaitForValidationFinish(PROJECT_NAME);
