@@ -18,6 +18,7 @@ import org.eclipse.xtext.EcoreUtil2;
 
 import com._1c.g5.v8.dt.ql.model.QuerySchemaExpression;
 import com._1c.g5.v8.dt.ql.model.QuerySchemaNestedQuery;
+import com._1c.g5.v8.dt.ql.model.NestedTableAllFieldsExpression;
 import com._1c.g5.v8.dt.ql.model.QuerySchemaOperator;
 import com._1c.g5.v8.dt.ql.model.QuerySchemaSelectQuery;
 import com._1c.g5.v8.dt.ql.model.StarExpression;
@@ -88,9 +89,10 @@ public class AssignAliasFieldsCheck
             return;
         }
         QuerySchemaExpression field = (QuerySchemaExpression)object;
-        if (field.getExpression() instanceof StarExpression)
+        if (field.getExpression() instanceof StarExpression
+            || field.getExpression() instanceof NestedTableAllFieldsExpression)
         {
-            // No alias is expected for asterisk fields.
+            // No alias is expected for asterisk fields, including qualified table.* fields.
             return;
         }
         String alias = field.getAlias();
