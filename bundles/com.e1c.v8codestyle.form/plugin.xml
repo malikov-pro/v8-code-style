@@ -87,10 +87,24 @@
       <fix
             class="com.e1c.v8codestyle.internal.form.ExecutableExtensionFactory:com.e1c.v8codestyle.form.fix.DynamicListFieldTitleGenerateFix">
       </fix>
+      <fix
+            class="com.e1c.v8codestyle.internal.form.ExecutableExtensionFactory:com.e1c.v8codestyle.form.fix.HierarchicalListInitialTreeDisplayFix">
+      </fix>
+      <fix
+            class="com.e1c.v8codestyle.internal.form.ExecutableExtensionFactory:com.e1c.v8codestyle.form.fix.RedundantGroupTooltipFix">
+      </fix>
    </extension>
 
    <extension point="com.e1c.g5.v8.dt.check.checks">
       <check category="com.e1c.v8codestyle.form"
             class="com.e1c.v8codestyle.internal.form.ExecutableExtensionFactory:com.e1c.v8codestyle.form.check.RedundantGroupTooltipCheck"/>
+      <check
+            category="com.e1c.v8codestyle.form"
+            class="com.e1c.v8codestyle.internal.form.ExecutableExtensionFactory:com.e1c.v8codestyle.form.check.HierarchicalListInitialTreeDisplayCheck">
+      </check>
+      <check
+            category="com.e1c.v8codestyle.form"
+            class="com.e1c.v8codestyle.internal.form.ExecutableExtensionFactory:com.e1c.v8codestyle.form.check.WrongDataPathForFormElementsCheck">
+      </check>
    </extension>
 </plugin>

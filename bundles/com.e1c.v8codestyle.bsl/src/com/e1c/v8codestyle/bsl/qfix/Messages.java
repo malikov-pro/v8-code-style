@@ -45,6 +45,11 @@ final class Messages
 
     public static String ConsecutiveEmptyLinesFix_Description;
     public static String ConsecutiveEmptyLinesFix_Details;
+    public static String ExtraCommasFix_Description;
+    public static String ExtraCommasFix_Details;
+    public static String MissingSpaceFix_Description;
+    public static String MissingSpaceFix_Details;
+
     public static String RemoveExportFix_Remove_export_keyword_des;
     public static String RemoveExportFix_Remove_export_keyword_det;
 

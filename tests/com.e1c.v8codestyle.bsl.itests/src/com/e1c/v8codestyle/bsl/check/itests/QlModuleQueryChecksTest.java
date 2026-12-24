@@ -117,6 +117,23 @@ public class QlModuleQueryChecksTest
         }
     }
 
+    /**
+     * Qualified asterisk {@code Т.*} is not an unaliased field; only the
+     * unaliased literal {@code 1} in the same select list is reported.
+     *
+     * @throws Exception the exception
+     */
+    @Test
+    public void testQualifiedStarIsNotReportedWithoutAlias() throws Exception
+    {
+        updateModule("/resources/ql-module-alias-star.bsl"); //$NON-NLS-1$
+        Map<String, Long> expected = Map.of(FULL_OUTER_JOIN, 0L, LOGICAL_OR_IN_JOIN, 0L, LOGICAL_OR_IN_WHERE, 0L,
+            ASSIGN_ALIAS_FIELDS, 1L);
+        Map<String, Long> counts = pollCounts(expected);
+        assertEquals("Markers of " + ASSIGN_ALIAS_FIELDS, Long.valueOf(1L), //$NON-NLS-1$
+            counts.get(ASSIGN_ALIAS_FIELDS));
+    }
+
     /** Existing literal changes must remove and restore the precise JOIN marker without clean. */
     @Test
     public void testJoinOrSameFieldIncremental() throws Exception

@@ -1,7 +1,7 @@
 # Проверки Форм 1С
 
 
-Общее количество проверок: 15
+Общее количество проверок: 17
 
 | Код проверки | Наименование |
 |--------------|--------------|
@@ -18,5 +18,7 @@
 | [form-list-field-ref-not-added](../../../com.e1c.v8codestyle.form/check.descriptions/ru/form-list-field-ref-not-added.html) | Реквизит "Ссылка" динамического списка не выведен в таблицу на форме |
 | [form-list-ref-use-always-flag-disabled](../../../com.e1c.v8codestyle.form/check.descriptions/ru/form-list-ref-use-always-flag-disabled.html) | У реквизита "Ссылка" динамического списка выключен признак "Использовать всегда" |
 | [form-list-ref-user-visibility-enabled](../../../com.e1c.v8codestyle.form/check.descriptions/ru/form-list-ref-user-visibility-enabled.html) | У поля "Ссылка" таблицы динамического списка не отключена пользовательская видимость |
+| [hierarchical-list-initial-tree-display](../../../com.e1c.v8codestyle.form/check.descriptions/ru/hierarchical-list-initial-tree-display.html) | Ограничения при использовании динамических списков |
 | [input-field-list-choice-mode](../../../com.e1c.v8codestyle.form/check.descriptions/ru/input-field-list-choice-mode.html) | В полях форм со списками выбора следует всегда устанавливать свойство **РежимВыбораИзСписка** в значение Истина |
 | [up-765-explicit-color](../../../com.e1c.v8codestyle.form/check.descriptions/ru/up-765-explicit-color.html) | Конкретное значение цвета в элементах формы |
+| [wrong-data-path-for-form-elements](../../../com.e1c.v8codestyle.form/check.descriptions/ru/wrong-data-path-for-form-elements.html) | У элемента формы не указан путь к данным |

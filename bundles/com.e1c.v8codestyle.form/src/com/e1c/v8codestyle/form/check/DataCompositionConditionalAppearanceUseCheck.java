@@ -115,6 +115,11 @@ public class DataCompositionConditionalAppearanceUseCheck
             {
                 return;
             }
+            Form ownerForm = EcoreUtil2.getContainerOfType(formAttribute, Form.class);
+            if (ownerForm != null && SkipBaseFormExtension.isBaseForm(ownerForm))
+            {
+                return;
+            }
 
             resultAcceptor.addIssue(MessageFormat
                 .format(Messages.DataCompositionConditionalAppearanceUseCheck_Form_attribute, formAttribute.getName()),

@@ -10,8 +10,8 @@
 		<query/>
 	</dataSet>
 	<settingsVariant>
-		<dcsset:name>NoDefault</dcsset:name>
-		<dcsset:presentation xsi:type="xs:string">NoDefault</dcsset:presentation>
+		<dcsset:name>о</dcsset:name>
+		<dcsset:presentation xsi:type="xs:string">о</dcsset:presentation>
 		<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows"/>
 	</settingsVariant>
 </DataCompositionSchema>

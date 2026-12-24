@@ -222,4 +222,52 @@ public class SemicolonMissingCheckTest
         List<Marker> markers = getModuleMarkers();
         assertTrue(markers.isEmpty());
     }
+
+    /**
+     * Test statements at block and preprocessor boundaries do not produce false positives.
+     *
+     * @throws Exception the exception
+     */
+    @Test
+    public void testStatementBoundariesNoMissingSemicolon() throws Exception
+    {
+        updateModule(FOLDER_RESOURCE + "non-missing-semicolon-boundaries.bsl");
+
+        List<Marker> markers = getModuleMarkers();
+        assertTrue(markers.isEmpty());
+    }
+
+    /**
+     * Test statements missing semicolon before block and preprocessor boundaries are still found.
+     *
+     * @throws Exception the exception
+     */
+    @Test
+    public void testStatementBoundariesMissingSemicolon() throws Exception
+    {
+        updateModule(FOLDER_RESOURCE + "missing-semicolon-boundaries.bsl");
+
+        List<Marker> markers = getModuleMarkers();
+        assertEquals(3, markers.size());
+        List<Integer> lines = markers.stream()
+            .map(marker -> (Integer)marker.getExtraInfo().get(StandardExtraInfo.TEXT_LINE))
+            .sorted()
+            .toList();
+        assertEquals(List.of(4, 10, 16), lines);
+    }
+
+    /**
+     * Test semicolon inside string literal is not treated as a statement terminator.
+     *
+     * @throws Exception the exception
+     */
+    @Test
+    public void testStatementSemicolonInStringLiteral() throws Exception
+    {
+        updateModule(FOLDER_RESOURCE + "missing-semicolon-string-literal.bsl");
+
+        List<Marker> markers = getModuleMarkers();
+        assertEquals(1, markers.size());
+        assertEquals(Integer.valueOf(3), markers.get(0).getExtraInfo().get(StandardExtraInfo.TEXT_LINE));
+    }
 }

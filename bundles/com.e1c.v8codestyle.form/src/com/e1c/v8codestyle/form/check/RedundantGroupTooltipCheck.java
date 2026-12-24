@@ -77,6 +77,7 @@ public class RedundantGroupTooltipCheck
             .severity(IssueSeverity.MINOR)
             .issueType(IssueType.UI_STYLE)
             .extension(new CommonSenseCheckExtension(CHECK_ID, CorePlugin.PLUGIN_ID))
+            .extension(new SkipBaseFormExtension())
             .extension(new ParentSettingsChangeExtension())
             .extension(new LocalizedValueChangeExtension())
             .topObject(FORM)
