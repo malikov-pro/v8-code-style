@@ -1,7 +1,7 @@
 # Проверки Форм 1С
 
 
-Общее количество проверок: 16
+Общее количество проверок: 17
 
 | Код проверки | Наименование |
 |--------------|--------------|
@@ -21,3 +21,4 @@
 | [hierarchical-list-initial-tree-display](../../../com.e1c.v8codestyle.form/check.descriptions/ru/hierarchical-list-initial-tree-display.html) | Ограничения при использовании динамических списков |
 | [input-field-list-choice-mode](../../../com.e1c.v8codestyle.form/check.descriptions/ru/input-field-list-choice-mode.html) | В полях форм со списками выбора следует всегда устанавливать свойство **РежимВыбораИзСписка** в значение Истина |
 | [up-765-explicit-color](../../../com.e1c.v8codestyle.form/check.descriptions/ru/up-765-explicit-color.html) | Конкретное значение цвета в элементах формы |
+| [wrong-data-path-for-form-elements](../../../com.e1c.v8codestyle.form/check.descriptions/ru/wrong-data-path-for-form-elements.html) | У элемента формы не указан путь к данным |

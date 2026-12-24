@@ -357,6 +357,7 @@ using-synchronous-calls
 variable-value-type
 virtual-table-call-without-parameters
 web-service-name
+wrong-data-path-for-form-elements
 wrong-http-service-handler
 wrong-use-function-proceed-with-call
 wrong-web-service-handler
