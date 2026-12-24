@@ -26,6 +26,8 @@ final class Messages
 
     public static String HierarchicalListInitialTreeDisplayFix_description;
 
+    public static String RedundantGroupTooltipFix_description;
+
     static
     {
         // initialize resource bundle
