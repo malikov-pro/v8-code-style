@@ -1133,6 +1133,44 @@ final class Messages
     public static String InCorrectLineBreakCheck_checkLastSymbol;
     public static String InCorrectLineBreakCheck_listOfIncorrectLastSymbol;
 
+    public static String BackgroundJobExecuteCallCheck_Title;
+    public static String BackgroundJobExecuteCallCheck_Description;
+    public static String BackgroundJobExecuteCallCheck_Issue;
+
+    public static String FindRowServerCheck_Title;
+    public static String FindRowServerCheck_Description;
+    public static String FindRowServerCheck_Issue;
+
+    public static String FormContextServerCallInEventHandlerCheck_Title;
+    public static String FormContextServerCallInEventHandlerCheck_Description;
+    public static String FormContextServerCallInEventHandlerCheck_Issue;
+    public static String FormContextServerCallInEventHandlerCheck_Parameter;
+
+    public static String FormDataByValueToServerCheck_Title;
+    public static String FormDataByValueToServerCheck_Description;
+    public static String FormDataByValueToServerCheck_Issue;
+
+    public static String FormRowActivationWaitHandlerCheck_Title;
+    public static String FormRowActivationWaitHandlerCheck_Description;
+    public static String FormRowActivationWaitHandlerCheck_Issue;
+    public static String FormRowActivationWaitHandlerCheck_ItemChangeIssue;
+    public static String FormRowActivationWaitHandlerCheck_ServerCallIssue;
+
+    public static String NotifyCallAfterObjectChange_Title;
+    public static String NotifyCallAfterObjectChange_Description;
+    public static String NotifyCallAfterObjectChange_Issue;
+
+    public static String NotifyCallInAfterWriteEventCheck_Title;
+    public static String NotifyCallInAfterWriteEventCheck_Description;
+    public static String NotifyCallInAfterWriteEventCheck_Issue;
+
+    public static String FillCheckProcessingPropertiesArrayModificationCheck_Title;
+    public static String FillCheckProcessingPropertiesArrayModificationCheck_Description;
+    public static String FillCheckProcessingPropertiesArrayModificationCheck_DeleteIssue;
+    public static String FillCheckProcessingPropertiesArrayModificationCheck_AddIssue;
+    public static String FillCheckProcessingPropertiesArrayModificationCheck_IndexSetIssue;
+    public static String FillCheckProcessingPropertiesArrayModificationCheck_CalledMethodChangeArrayIssue;
+
     static
     {
         // initialize resource bundle

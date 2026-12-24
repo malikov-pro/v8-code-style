@@ -230,6 +230,10 @@
    <extension point="com.e1c.g5.v8.dt.check.checks">
       <check category="com.e1c.v8codestyle.md"
             class="com.e1c.v8codestyle.internal.md.ExecutableExtensionFactory:com.e1c.v8codestyle.md.check.FunctionalOptionParametersLimitCheck"/>
+      <check
+            category="com.e1c.v8codestyle.md"
+            class="com.e1c.v8codestyle.internal.md.ExecutableExtensionFactory:com.e1c.v8codestyle.md.check.WebServiceNameCheck">
+      </check>
    </extension>
    
 </plugin>

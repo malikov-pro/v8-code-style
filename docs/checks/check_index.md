@@ -1,11 +1,11 @@
 # Индекс проверок
 
 
-Общее количество проверок 1С:Стандарты разработки V8: 352
+Общее количество проверок 1С:Стандарты разработки V8: 362
 
-- form: 15
-- md: 54
-- bsl: 232
+- form: 16
+- md: 55
+- bsl: 240
 - ql: 23
 - right: 28
 
@@ -68,6 +68,7 @@
 | [apk-01218-common-module-variable-conflict](../../../com.e1c.v8codestyle.bsl/check.descriptions/ru/apk-01218-common-module-variable-conflict.html) | Конфликт имени переменной и общего модуля |
 | [apk-01219-cut-comments-format](../../../com.e1c.v8codestyle.bsl/check.descriptions/ru/apk-01219-cut-comments-format.html) | Оформление вырезаемых служебных комментариев |
 | [apk-01364-linux-unsupported](../../../com.e1c.v8codestyle.bsl/check.descriptions/ru/apk-01364-linux-unsupported.html) | Методы и объекты, не поддерживаемые ОС Linux |
+| [background-job-execute-call](../../../com.e1c.v8codestyle.bsl/check.descriptions/ru/background-job-execute-call.html) | Вызов процедуры ФоновыеЗадания.Выполнить |
 | [bad-exception-category](../../../com.e1c.v8codestyle.bsl/check.descriptions/ru/bad-exception-category.html) | Недопустимая категория исключений |
 | [bad-words](../../../com.e1c.v8codestyle.bsl/check.descriptions/ru/bad-words.html) | Запрещённые слова |
 | [begin-transaction](../../../com.e1c.v8codestyle.bsl/check.descriptions/ru/begin-transaction.html) | После начала транзакции отсуствует блок Попытка-Исключение |
@@ -153,8 +154,12 @@
 | [external-app-starting](../../../com.e1c.v8codestyle.bsl/check.descriptions/ru/external-app-starting.html) | Аудит запуска внешних приложений |
 | [extra-commas](../../../com.e1c.v8codestyle.bsl/check.descriptions/ru/extra-commas.html) | Лишняя запятая в списке параметров вызова |
 | [file-system-access](../../../com.e1c.v8codestyle.bsl/check.descriptions/ru/file-system-access.html) | Аудит доступа к файловой системе |
+| [fill-check-processing-properties-array-modification](../../../com.e1c.v8codestyle.bsl/check.descriptions/ru/fill-check-processing-properties-array-modification.html) | Обработчик события ОбработкаПроверкиЗаполнения |
+| [find-rows-server](../../../com.e1c.v8codestyle.bsl/check.descriptions/ru/find-rows-server.html) | Проверка использования функции НайтиСтроки вызывать только на сервере. |
 | [forbidden-metadata-name](../../../com.e1c.v8codestyle.md/check.descriptions/ru/forbidden-metadata-name.html) | Запрещённые имена метаданных |
 | [form-commands-single-action-handler](../../../com.e1c.v8codestyle.form/check.descriptions/ru/form-commands-single-action-handler.html) | У каждого действия команды должна быть назначена своя процедура-обработчик |
+| [form-context-server-call-in-event-handler](../../../com.e1c.v8codestyle.bsl/check.descriptions/ru/form-context-server-call-in-event-handler.html) | Контекстный серверный вызов в обработчике события формы |
+| [form-data-by-value-to-server](../../../com.e1c.v8codestyle.bsl/check.descriptions/ru/form-data-by-value-to-server.html) | Передача данных формы по значению на сервер |
 | [form-dynamic-list-item-title](../../../com.e1c.v8codestyle.form/check.descriptions/ru/form-dynamic-list-item-title.html) | Пустой заголовок для колонок динамического списка |
 | [form-item-visible-settings-by-roles](../../../com.e1c.v8codestyle.form/check.descriptions/ru/form-item-visible-settings-by-roles.html) | Использована ролевая настройка видимости (редактирования, использования) для элемента формы |
 | [form-items-single-event-handler](../../../com.e1c.v8codestyle.form/check.descriptions/ru/form-items-single-event-handler.html) | У каждого события должна быть назначена своя процедура-обработчик |
@@ -163,12 +168,14 @@
 | [form-list-ref-user-visibility-enabled](../../../com.e1c.v8codestyle.form/check.descriptions/ru/form-list-ref-user-visibility-enabled.html) | У поля "Ссылка" таблицы динамического списка не отключена пользовательская видимость |
 | [form-module-missing-pragma](../../../com.e1c.v8codestyle.bsl/check.descriptions/ru/form-module-missing-pragma.html) | Всегда использовать директивы компиляции в модуле формы |
 | [form-module-pragma](../../../com.e1c.v8codestyle.bsl/check.descriptions/ru/form-module-pragma.html) | Использование директив компиляции модуля формы |
+| [form-row-activation-wait-handler](../../../com.e1c.v8codestyle.bsl/check.descriptions/ru/form-row-activation-wait-handler.html) | Однократный обработчик ожидания в обработчике ПриАктивизацииСтроки |
 | [form-self-reference](../../../com.e1c.v8codestyle.bsl/check.descriptions/ru/form-self-reference.html) | Использование устаревшего псевдонима |
 | [function-out-parameter](../../../com.e1c.v8codestyle.bsl/check.descriptions/ru/function-out-parameter.html) | Выходные параметры функций |
 | [function-return-value-type](../../../com.e1c.v8codestyle.bsl/check.descriptions/ru/function-return-value-type.html) | Функция возвращает типизированное значение |
 | [function-returns-same-primitive](../../../com.e1c.v8codestyle.bsl/check.descriptions/ru/function-returns-same-primitive.html) | Функция возвращает один примитив |
 | [function-should-have-return](../../../com.e1c.v8codestyle.bsl/check.descriptions/ru/function-should-have-return.html) | Функция должна содержать возврат |
 | [functional-option-privileged-get-mode](../../../com.e1c.v8codestyle.md/check.descriptions/ru/functional-option-privileged-get-mode.html) | В функциональной опции не установлен флаг "Привилегированный режим при получении" |
+| [hierarchical-list-initial-tree-display](../../../com.e1c.v8codestyle.form/check.descriptions/ru/hierarchical-list-initial-tree-display.html) | Ограничения при использовании динамических списков |
 | [identical-expressions](../../../com.e1c.v8codestyle.bsl/check.descriptions/ru/identical-expressions.html) | Одинаковые выражения слева и справа от оператора |
 | [if-condition-complexity](../../../com.e1c.v8codestyle.bsl/check.descriptions/ru/if-condition-complexity.html) | Сложное условие в операторе «Если» |
 | [if-else-duplicated-code-block](../../../com.e1c.v8codestyle.bsl/check.descriptions/ru/if-else-duplicated-code-block.html) | Повторяющиеся блоки кода в операторе «Если» |
@@ -233,6 +240,8 @@
 | [new-color](../../../com.e1c.v8codestyle.bsl/check.descriptions/ru/new-color.html) | Использование конструкции "Новый Цвет" |
 | [new-font](../../../com.e1c.v8codestyle.bsl/check.descriptions/ru/new-font.html) | Использование конструкции "Новый Шрифт" |
 | [not-support-goto-operator-webclient](../../../com.e1c.v8codestyle.bsl/check.descriptions/ru/not-support-goto-operator-webclient.html) | Ограничение на использование оператора Перейти |
+| [notify-call-after-object-change](../../../com.e1c.v8codestyle.bsl/check.descriptions/ru/notify-call-after-object-change.html) | Обновление списков при интерактивных действиях пользователя |
+| [notify-call-in-after-write-event](../../../com.e1c.v8codestyle.bsl/check.descriptions/ru/notify-call-in-after-write-event.html) | Обновление списков при интерактивных действиях пользователя |
 | [notify-description-to-server-procedure](../../../com.e1c.v8codestyle.bsl/check.descriptions/ru/notify-description-to-server-procedure.html) | Описание оповещения на серверную процедуру |
 | [o-s-users-method](../../../com.e1c.v8codestyle.bsl/check.descriptions/ru/o-s-users-method.html) | Использование метода ПользователиОС |
 | [object-module-export-variable](../../../com.e1c.v8codestyle.bsl/check.descriptions/ru/object-module-export-variable.html) | Использование переменных в программных модулях |
@@ -362,6 +371,7 @@
 | [using-synchronous-calls](../../../com.e1c.v8codestyle.bsl/check.descriptions/ru/using-synchronous-calls.html) | Использование синхронных вызовов |
 | [variable-value-type](../../../com.e1c.v8codestyle.bsl/check.descriptions/ru/variable-value-type.html) | Переменная имеет тип значения |
 | [virtual-table-call-without-parameters](../../../com.e1c.v8codestyle.ql/check.descriptions/ru/virtual-table-call-without-parameters.html) | Вызов виртуальной таблицы без параметров |
+| [web-service-name](../../../com.e1c.v8codestyle.md/check.descriptions/ru/web-service-name.html) | Некорректное имя сервиса |
 | [wrong-http-service-handler](../../../com.e1c.v8codestyle.md/check.descriptions/ru/wrong-http-service-handler.html) | Контракт обработчика HTTP-сервиса |
 | [wrong-use-function-proceed-with-call](../../../com.e1c.v8codestyle.bsl/check.descriptions/ru/wrong-use-function-proceed-with-call.html) | Некорректное использование функции ПродолжитьВызов() |
 | [wrong-web-service-handler](../../../com.e1c.v8codestyle.md/check.descriptions/ru/wrong-web-service-handler.html) | Отсутствующий обработчик операции Web-сервиса |

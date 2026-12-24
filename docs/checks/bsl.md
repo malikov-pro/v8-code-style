@@ -1,7 +1,7 @@
 # Проверки модулей 1С
 
 
-Общее количество проверок: 232
+Общее количество проверок: 240
 
 | Код проверки | Наименование |
 |--------------|--------------|
@@ -38,6 +38,7 @@
 | [apk-01218-common-module-variable-conflict](../../../com.e1c.v8codestyle.bsl/check.descriptions/ru/apk-01218-common-module-variable-conflict.html) | Конфликт имени переменной и общего модуля |
 | [apk-01219-cut-comments-format](../../../com.e1c.v8codestyle.bsl/check.descriptions/ru/apk-01219-cut-comments-format.html) | Оформление вырезаемых служебных комментариев |
 | [apk-01364-linux-unsupported](../../../com.e1c.v8codestyle.bsl/check.descriptions/ru/apk-01364-linux-unsupported.html) | Методы и объекты, не поддерживаемые ОС Linux |
+| [background-job-execute-call](../../../com.e1c.v8codestyle.bsl/check.descriptions/ru/background-job-execute-call.html) | Вызов процедуры ФоновыеЗадания.Выполнить |
 | [bad-exception-category](../../../com.e1c.v8codestyle.bsl/check.descriptions/ru/bad-exception-category.html) | Недопустимая категория исключений |
 | [bad-words](../../../com.e1c.v8codestyle.bsl/check.descriptions/ru/bad-words.html) | Запрещённые слова |
 | [begin-transaction](../../../com.e1c.v8codestyle.bsl/check.descriptions/ru/begin-transaction.html) | После начала транзакции отсуствует блок Попытка-Исключение |
@@ -103,8 +104,13 @@
 | [external-app-starting](../../../com.e1c.v8codestyle.bsl/check.descriptions/ru/external-app-starting.html) | Аудит запуска внешних приложений |
 | [extra-commas](../../../com.e1c.v8codestyle.bsl/check.descriptions/ru/extra-commas.html) | Лишняя запятая в списке параметров вызова |
 | [file-system-access](../../../com.e1c.v8codestyle.bsl/check.descriptions/ru/file-system-access.html) | Аудит доступа к файловой системе |
+| [fill-check-processing-properties-array-modification](../../../com.e1c.v8codestyle.bsl/check.descriptions/ru/fill-check-processing-properties-array-modification.html) | Обработчик события ОбработкаПроверкиЗаполнения |
+| [find-rows-server](../../../com.e1c.v8codestyle.bsl/check.descriptions/ru/find-rows-server.html) | Проверка использования функции НайтиСтроки вызывать только на сервере. |
+| [form-context-server-call-in-event-handler](../../../com.e1c.v8codestyle.bsl/check.descriptions/ru/form-context-server-call-in-event-handler.html) | Контекстный серверный вызов в обработчике события формы |
+| [form-data-by-value-to-server](../../../com.e1c.v8codestyle.bsl/check.descriptions/ru/form-data-by-value-to-server.html) | Передача данных формы по значению на сервер |
 | [form-module-missing-pragma](../../../com.e1c.v8codestyle.bsl/check.descriptions/ru/form-module-missing-pragma.html) | Всегда использовать директивы компиляции в модуле формы |
 | [form-module-pragma](../../../com.e1c.v8codestyle.bsl/check.descriptions/ru/form-module-pragma.html) | Использование директив компиляции модуля формы |
+| [form-row-activation-wait-handler](../../../com.e1c.v8codestyle.bsl/check.descriptions/ru/form-row-activation-wait-handler.html) | Однократный обработчик ожидания в обработчике ПриАктивизацииСтроки |
 | [form-self-reference](../../../com.e1c.v8codestyle.bsl/check.descriptions/ru/form-self-reference.html) | Использование устаревшего псевдонима |
 | [function-out-parameter](../../../com.e1c.v8codestyle.bsl/check.descriptions/ru/function-out-parameter.html) | Выходные параметры функций |
 | [function-return-value-type](../../../com.e1c.v8codestyle.bsl/check.descriptions/ru/function-return-value-type.html) | Функция возвращает типизированное значение |
@@ -164,6 +170,8 @@
 | [new-color](../../../com.e1c.v8codestyle.bsl/check.descriptions/ru/new-color.html) | Использование конструкции "Новый Цвет" |
 | [new-font](../../../com.e1c.v8codestyle.bsl/check.descriptions/ru/new-font.html) | Использование конструкции "Новый Шрифт" |
 | [not-support-goto-operator-webclient](../../../com.e1c.v8codestyle.bsl/check.descriptions/ru/not-support-goto-operator-webclient.html) | Ограничение на использование оператора Перейти |
+| [notify-call-after-object-change](../../../com.e1c.v8codestyle.bsl/check.descriptions/ru/notify-call-after-object-change.html) | Обновление списков при интерактивных действиях пользователя |
+| [notify-call-in-after-write-event](../../../com.e1c.v8codestyle.bsl/check.descriptions/ru/notify-call-in-after-write-event.html) | Обновление списков при интерактивных действиях пользователя |
 | [notify-description-to-server-procedure](../../../com.e1c.v8codestyle.bsl/check.descriptions/ru/notify-description-to-server-procedure.html) | Описание оповещения на серверную процедуру |
 | [o-s-users-method](../../../com.e1c.v8codestyle.bsl/check.descriptions/ru/o-s-users-method.html) | Использование метода ПользователиОС |
 | [object-module-export-variable](../../../com.e1c.v8codestyle.bsl/check.descriptions/ru/object-module-export-variable.html) | Использование переменных в программных модулях |
