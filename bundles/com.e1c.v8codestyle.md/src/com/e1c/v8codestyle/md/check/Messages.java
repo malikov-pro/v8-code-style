@@ -149,6 +149,13 @@ final class Messages
     public static String DenyIncompleteValuesCheck_description;
     public static String DenyIncompleteValuesCheck_message;
 
+    public static String WebServiceNameCheck_title;
+    public static String WebServiceNameCheck_description;
+    public static String WebServiceNameCheck_only_english_issue;
+    public static String WebServiceNameCheck_service_substr_issue;
+    public static String WebServiceNameCheck_only_english_param_issue;
+    public static String WebServiceNameCheck_only_english_operation_issue;
+
     static
     {
         // initialize resource bundle

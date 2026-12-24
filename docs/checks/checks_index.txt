@@ -53,6 +53,7 @@ apk-01216-query-field-alias
 apk-01218-common-module-variable-conflict
 apk-01219-cut-comments-format
 apk-01364-linux-unsupported
+background-job-execute-call
 bad-exception-category
 bad-words
 begin-transaction
@@ -138,8 +139,12 @@ extension-variable-prefix
 external-app-starting
 extra-commas
 file-system-access
+fill-check-processing-properties-array-modification
+find-rows-server
 forbidden-metadata-name
 form-commands-single-action-handler
+form-context-server-call-in-event-handler
+form-data-by-value-to-server
 form-dynamic-list-item-title
 form-item-visible-settings-by-roles
 form-items-single-event-handler
@@ -148,12 +153,14 @@ form-list-ref-use-always-flag-disabled
 form-list-ref-user-visibility-enabled
 form-module-missing-pragma
 form-module-pragma
+form-row-activation-wait-handler
 form-self-reference
 function-out-parameter
 function-return-value-type
 function-returns-same-primitive
 function-should-have-return
 functional-option-privileged-get-mode
+hierarchical-list-initial-tree-display
 identical-expressions
 if-condition-complexity
 if-else-duplicated-code-block
@@ -218,6 +225,8 @@ nested-ternary-operator
 new-color
 new-font
 not-support-goto-operator-webclient
+notify-call-after-object-change
+notify-call-in-after-write-event
 notify-description-to-server-procedure
 o-s-users-method
 object-module-export-variable
@@ -347,6 +356,7 @@ using-service-tag
 using-synchronous-calls
 variable-value-type
 virtual-table-call-without-parameters
+web-service-name
 wrong-http-service-handler
 wrong-use-function-proceed-with-call
 wrong-web-service-handler

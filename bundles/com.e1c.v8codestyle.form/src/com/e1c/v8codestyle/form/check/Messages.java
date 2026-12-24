@@ -81,6 +81,10 @@ final class Messages
     public static String RedundantGroupTooltipCheck_description;
     public static String RedundantGroupTooltipCheck_message;
 
+    public static String HierarchicalListInitialTreeDisplay_title;
+    public static String HierarchicalListInitialTreeDisplay_description;
+    public static String HierarchicalListInitialTreeDisplay_issue;
+
     static
     {
         // initialize resource bundle
