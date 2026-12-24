@@ -1,9 +1,9 @@
 # Индекс проверок
 
 
-Общее количество проверок 1С:Стандарты разработки V8: 362
+Общее количество проверок 1С:Стандарты разработки V8: 363
 
-- form: 16
+- form: 17
 - md: 55
 - bsl: 240
 - ql: 23
@@ -372,6 +372,7 @@
 | [variable-value-type](../../../com.e1c.v8codestyle.bsl/check.descriptions/ru/variable-value-type.html) | Переменная имеет тип значения |
 | [virtual-table-call-without-parameters](../../../com.e1c.v8codestyle.ql/check.descriptions/ru/virtual-table-call-without-parameters.html) | Вызов виртуальной таблицы без параметров |
 | [web-service-name](../../../com.e1c.v8codestyle.md/check.descriptions/ru/web-service-name.html) | Некорректное имя сервиса |
+| [wrong-data-path-for-form-elements](../../../com.e1c.v8codestyle.form/check.descriptions/ru/wrong-data-path-for-form-elements.html) | У элемента формы не указан путь к данным |
 | [wrong-http-service-handler](../../../com.e1c.v8codestyle.md/check.descriptions/ru/wrong-http-service-handler.html) | Контракт обработчика HTTP-сервиса |
 | [wrong-use-function-proceed-with-call](../../../com.e1c.v8codestyle.bsl/check.descriptions/ru/wrong-use-function-proceed-with-call.html) | Некорректное использование функции ПродолжитьВызов() |
 | [wrong-web-service-handler](../../../com.e1c.v8codestyle.md/check.descriptions/ru/wrong-web-service-handler.html) | Отсутствующий обработчик операции Web-сервиса |
