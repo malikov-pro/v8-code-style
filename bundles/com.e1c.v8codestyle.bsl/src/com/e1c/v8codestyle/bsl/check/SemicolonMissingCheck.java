@@ -15,25 +15,21 @@ package com.e1c.v8codestyle.bsl.check;
 import static com._1c.g5.v8.dt.bsl.model.BslPackage.Literals.METHOD;
 
 import java.util.LinkedList;
-import java.util.List;
 
 import org.eclipse.core.runtime.IProgressMonitor;
 import org.eclipse.emf.ecore.EObject;
-import org.eclipse.xtext.nodemodel.BidiTreeIterator;
+import org.eclipse.xtext.EcoreUtil2;
 import org.eclipse.xtext.nodemodel.ILeafNode;
 import org.eclipse.xtext.nodemodel.INode;
 import org.eclipse.xtext.nodemodel.util.NodeModelUtils;
 
-import com._1c.g5.v8.dt.bsl.model.Conditional;
 import com._1c.g5.v8.dt.bsl.model.EmptyStatement;
-import com._1c.g5.v8.dt.bsl.model.ForStatement;
-import com._1c.g5.v8.dt.bsl.model.IfPreprocessorStatement;
-import com._1c.g5.v8.dt.bsl.model.IfStatement;
+import com._1c.g5.v8.dt.bsl.model.LabeledStatement;
 import com._1c.g5.v8.dt.bsl.model.Method;
+import com._1c.g5.v8.dt.bsl.model.Preprocessor;
 import com._1c.g5.v8.dt.bsl.model.ReturnStatement;
 import com._1c.g5.v8.dt.bsl.model.SimpleStatement;
 import com._1c.g5.v8.dt.bsl.model.Statement;
-import com._1c.g5.v8.dt.bsl.model.util.BslUtil;
 import com.e1c.g5.v8.dt.check.BslDirectLocationIssue;
 import com.e1c.g5.v8.dt.check.CheckComplexity;
 import com.e1c.g5.v8.dt.check.DirectLocation;
@@ -83,202 +79,76 @@ public class SemicolonMissingCheck
     {
         Method method = (Method)object;
 
-        List<Statement> allItems = BslUtil.allStatements(method);
-        if (allItems.isEmpty())
+        for (Statement statement : EcoreUtil2.getAllContentsOfType(method, Statement.class))
         {
-            return;
-        }
-        for (Statement statement : allItems)
-        {
-            if (!(statement instanceof EmptyStatement))
-            {
-                INode node = NodeModelUtils.findActualNodeFor(statement);
-                if (node == null)
-                {
-                    continue;
-                }
-                INode checkNode = node.getNextSibling();
-                if (checkNode == null)
-                {
-                    resolveAddIssue(node, statement, resultAcceptor);
-                    continue;
-                }
-                if (!checkNode.getText().contains(charSemicolon))
-                {
-                    INode checkNextNode = checkNode.getNextSibling();
-                    if (checkNextNode == null)
-                    {
-                        resolveAddIssue(node, statement, resultAcceptor);
-                        continue;
-                    }
-                    if (!checkNextNode.getText().contains(charSemicolon))
-                    {
-                        resolveAddIssue(node, statement, resultAcceptor);
-                    }
-                }
-                if (!statement.eContents().isEmpty())
-                {
-                    checkSemicolon(statement.eContents(), resultAcceptor);
-                }
-            }
-        }
-    }
-
-    private void checkSemicolon(List<EObject> eObjects, ResultAcceptor resultAcceptor)
-    {
-        if (eObjects.isEmpty())
-        {
-            return;
-        }
-
-        for (EObject eObject : eObjects)
-        {
-            if (!(eObject instanceof Statement))
-            {
-                if (eObject instanceof Conditional)
-                {
-                    INode node = NodeModelUtils.findActualNodeFor(eObject);
-                    if (node == null)
-                    {
-                        continue;
-                    }
-                    BidiTreeIterator<INode> treeIterator = node.getAsTreeIterable().reverse().iterator();
-                    INode lastNode = treeIterator.next();
-
-                    if (lastNode == null)
-                    {
-                        continue;
-                    }
-                    String checkText = lastNode.getText();
-                    String nodeText = node.getText();
-                    if (!checkText.contains(charSemicolon) && !nodeText.isEmpty())
-                    {
-                        if (checkText.toLowerCase().contains("#endregion") //$NON-NLS-1$
-                            || checkText.toLowerCase().contains("#конецобласти")) //$NON-NLS-1$
-                        {
-                            checkSemicolon(eObject.eContents(), resultAcceptor);
-                        }
-                        else if (checkText.toLowerCase().contains("#endif") //$NON-NLS-1$
-                            || checkText.toLowerCase().contains("#конецесли")) //$NON-NLS-1$
-                        {
-                            checkSemicolon(eObject.eContents(), resultAcceptor);
-                        }
-                        else if (eObject.eContents().isEmpty())
-                        {
-                            resolveAddIssue(node, eObject, resultAcceptor);
-                        }
-                    }
-                }
-                if (eObject != null)
-                {
-                    checkSemicolon(eObject.eContents(), resultAcceptor);
-                }
-            }
-            else if (eObject instanceof EmptyStatement)
+            if (statement instanceof EmptyStatement
+                || statement instanceof Preprocessor
+                || isInnerLabeledStatement(statement))
             {
                 continue;
             }
-            else if (eObject instanceof IfPreprocessorStatement)
+
+            INode node = NodeModelUtils.findActualNodeFor(statement);
+            if (node == null)
             {
-                checkSemicolon(eObject.eContents(), resultAcceptor);
+                continue;
             }
-            else if (eObject.eContainingFeature().isMany() && eObject.eContainer() != null
-                && eObject.eContainer().eGet(eObject.eContainingFeature()) instanceof List<?> statementCollection)
+
+            if (!isTerminatedBySemicolon(node))
             {
-                if (!statementCollection.isEmpty()
-                    && statementCollection.get(statementCollection.size() - 1) == eObject)
-                {
-                    checkLastStatement(eObject, resultAcceptor);
-                }
+                resolveAddIssue(node, statement, resultAcceptor);
             }
         }
     }
 
-    private void checkLastStatement(EObject eObject, ResultAcceptor resultAcceptor)
+    private static boolean isInnerLabeledStatement(Statement statement)
     {
-        INode node = NodeModelUtils.findActualNodeFor(eObject);
-        if (node == null)
+        return statement.eContainer() instanceof LabeledStatement labeled
+            && labeled.getStatement() == statement;
+    }
+
+    private static boolean isTerminatedBySemicolon(INode node)
+    {
+        ILeafNode lastLeaf = null;
+        for (INode child : node.getAsTreeIterable())
         {
-            return;
-        }
-        if (eObject instanceof SimpleStatement)
-        {
-            INode checkNode = node.getNextSibling();
-            if (checkNode == null)
+            if (child instanceof ILeafNode leaf && !leaf.isHidden())
             {
-                String nodeText = node.getText();
-                if (!nodeText.contains(charSemicolon) && !nodeText.isEmpty())
-                {
-                    resolveAddIssue(node, eObject, resultAcceptor);
-                }
-                return;
-            }
-            if (!checkNode.getText().contains(charSemicolon))
-            {
-                INode checkNextNode = checkNode.getNextSibling();
-                if (checkNextNode == null)
-                {
-                    resolveAddIssue(node, eObject, resultAcceptor);
-                    return;
-                }
-                if (!checkNextNode.getText().contains(charSemicolon))
-                {
-                    resolveAddIssue(node, eObject, resultAcceptor);
-                }
+                lastLeaf = leaf;
             }
         }
-        else if (eObject instanceof IfStatement || eObject instanceof ForStatement)
+        if (lastLeaf != null && charSemicolon.equals(lastLeaf.getText()))
         {
-            INode checkNode = node.getNextSibling();
-            if (checkNode == null)
-            {
-                resolveAddIssue(node, eObject, resultAcceptor);
-                return;
-            }
-            if (!checkNode.getText().contains(charSemicolon))
-            {
-                INode checkNextNode = checkNode.getNextSibling();
-                if (checkNextNode == null)
-                {
-                    resolveAddIssue(node, eObject, resultAcceptor);
-                    return;
-                }
-                if (!checkNextNode.getText().contains(charSemicolon))
-                {
-                    resolveAddIssue(node, eObject, resultAcceptor);
-                }
-            }
-            checkSemicolon(eObject.eContents(), resultAcceptor);
+            return true;
         }
-        else if (eObject instanceof Statement)
+
+        ILeafNode nextLeaf = findNextSignificantLeaf(node);
+        return nextLeaf != null && charSemicolon.equals(nextLeaf.getText());
+    }
+
+    private static ILeafNode findNextSignificantLeaf(INode node)
+    {
+        INode current = node;
+        while (current != null && current.getNextSibling() == null)
         {
-            INode checkNode = node.getNextSibling();
-            if (checkNode == null)
+            current = current.getParent();
+        }
+        if (current == null)
+        {
+            return null;
+        }
+
+        for (INode sibling = current.getNextSibling(); sibling != null; sibling = sibling.getNextSibling())
+        {
+            for (INode child : sibling.getAsTreeIterable())
             {
-                if (eObject instanceof ReturnStatement)
+                if (child instanceof ILeafNode leaf && !leaf.isHidden())
                 {
-                    resolveAddIssue(node, eObject, resultAcceptor);
+                    return leaf;
                 }
-                return;
-            }
-            if (!checkNode.getText().contains(charSemicolon))
-            {
-                INode checkNextNode = checkNode.getNextSibling();
-                if (checkNextNode == null)
-                {
-                    resolveAddIssue(node, eObject, resultAcceptor);
-                    return;
-                }
-                if (!checkNextNode.getText().contains(charSemicolon))
-                {
-                    resolveAddIssue(node, eObject, resultAcceptor);
-                }
-            }
-            if (!eObject.eContents().isEmpty())
-            {
-                checkSemicolon(eObject.eContents(), resultAcceptor);
             }
         }
+        return null;
     }
 
     private static void resolveAddIssue(INode node, EObject eObject, ResultAcceptor resultAcceptor)
