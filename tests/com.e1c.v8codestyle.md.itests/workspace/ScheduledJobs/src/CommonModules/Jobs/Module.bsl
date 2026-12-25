@@ -23,3 +23,15 @@ Procedure PrivateHandler(Value)
         Return;
     EndIf;
 EndProcedure
+
+Procedure StartCallValid(РегламентноеЗадание) Export
+    ОбщегоНазначения.ПриНачалеВыполненияРегламентногоЗадания(РегламентноеЗадание);
+EndProcedure
+
+Procedure StartCallMissing() Export
+    // No start call.
+EndProcedure
+
+Procedure StartCallNoArgument() Export
+    ОбщегоНазначения.ПриНачалеВыполненияРегламентногоЗадания();
+EndProcedure
