@@ -11,12 +11,14 @@ apk-00142-query-cast-string
 apk-00150-registrar-access
 apk-00156-delete-synonym-prefix
 apk-00157-constants-write-in-txn
+apk-00180-scheduled-job-start-call
 apk-00184-scheduled-jobs-manager
 apk-00205-query-empty-result
 apk-00212-query-arithmetic-cast
 apk-00260-no-yo-letter
 apk-00305-type-by-metadata-name
 apk-00306-metadata-via-object
+apk-00310-log-event-localization
 apk-00334-postings-write-order
 apk-00350-reuse-module-return
 apk-00429-query-allowed-keyword
@@ -28,6 +30,7 @@ apk-00460-procedure-name-match
 apk-00460-redundant-code
 apk-00460-see-comment
 apk-00460-top-region
+apk-00487-interface-text-localization
 apk-00505-template-lang-postfix
 apk-00506-template-encoding
 apk-00528-command-name-length
@@ -49,6 +52,7 @@ apk-01195-french-quotes-form
 apk-01196-french-quotes-md
 apk-01205-main-language-code
 apk-01214-ds-field-alias
+apk-01215-dcs-field-alias
 apk-01216-query-field-alias
 apk-01218-common-module-variable-conflict
 apk-01219-cut-comments-format

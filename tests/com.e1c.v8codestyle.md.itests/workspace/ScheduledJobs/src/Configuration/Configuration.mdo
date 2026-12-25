@@ -43,4 +43,7 @@
   <webServices>WebService.WebHandlerProbe</webServices>
   <scheduledJobs>ScheduledJob.NotPredefinedJob</scheduledJobs>
   <scheduledJobs>ScheduledJob.PredefinedJob</scheduledJobs>
+  <scheduledJobs>ScheduledJob.StartCallValid</scheduledJobs>
+  <scheduledJobs>ScheduledJob.StartCallMissing</scheduledJobs>
+  <scheduledJobs>ScheduledJob.StartCallNoArgument</scheduledJobs>
 </mdclass:Configuration>

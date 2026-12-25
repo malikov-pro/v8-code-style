@@ -923,6 +923,15 @@ final class Messages
     public static String ApkStringConcatInLoopCheck_title;
     public static String ApkStringConcatInLoopCheck_description;
     public static String ApkStringConcatInLoopCheck_String_concatenation_in_loop;
+    public static String ApkLogEventLocalizationCheck_title;
+    public static String ApkLogEventLocalizationCheck_description;
+    public static String ApkLogEventLocalizationCheck_event_not_localized;
+    public static String ApkLogEventLocalizationCheck_comment_not_localized;
+    public static String ApkLogEventLocalizationCheck_space_after_dot;
+    public static String ApkInterfaceTextLocalizationCheck_title;
+    public static String ApkInterfaceTextLocalizationCheck_description;
+    public static String ApkInterfaceTextLocalizationCheck_in_condition;
+    public static String ApkInterfaceTextLocalizationCheck_not_localizable;
     public static String ApkScheduledJobsManagerCheck_title;
     public static String ApkScheduledJobsManagerCheck_description;
     public static String ApkScheduledJobsManagerCheck_Direct_manager_access;
