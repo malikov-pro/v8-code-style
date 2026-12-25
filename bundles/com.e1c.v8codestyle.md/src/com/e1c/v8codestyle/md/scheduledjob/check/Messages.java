@@ -28,6 +28,11 @@ final class Messages
     public static String ScheduledJobHandlerCheck_server;
     public static String ScheduledJobHandlerCheck_parameters;
     public static String ScheduledJobHandlerCheck_duplicate;
+    public static String ScheduledJobStartCallCheck_title;
+    public static String ScheduledJobStartCallCheck_description;
+    public static String ScheduledJobStartCallCheck_missing_call;
+    public static String ScheduledJobStartCallCheck_missing_parameter;
+
     public static String MdScheduledJobDescriptionCheck_description;
     public static String MdScheduledJobDescriptionCheck_message;
     public static String MdScheduledJobPeriodicityCheck_description;

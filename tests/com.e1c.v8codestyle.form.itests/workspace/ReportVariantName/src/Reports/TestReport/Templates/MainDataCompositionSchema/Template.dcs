@@ -7,7 +7,18 @@
 	<dataSet xsi:type="DataSetQuery">
 		<name>DataSet1</name>
 		<dataSource>DataSource1</dataSource>
-		<query/>
+		<query>ВЫБРАТЬ
+	Товары.Ссылка КАК Справочник
+ИЗ
+	Справочник.Товары КАК Товары</query>
+	</dataSet>
+	<dataSet xsi:type="DataSetQuery">
+		<name>DataSet2</name>
+		<dataSource>DataSource1</dataSource>
+		<query>ВЫБРАТЬ
+	Товары.Ссылка КАК Товар
+ИЗ
+	Справочник.Товары КАК Товары</query>
 	</dataSet>
 	<settingsVariant>
 		<dcsset:name>Default</dcsset:name>
